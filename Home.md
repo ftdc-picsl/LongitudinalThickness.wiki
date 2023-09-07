@@ -25,7 +25,6 @@ if [ $# -gt 0 ]; then
    -f /project/wolk/ADNI_longitudinal-Templates/Normal/T_template0_BrainCerebellumExtractionMask.nii.gz \
    -p /project/wolk/ADNI_longitudinal-Templates/Normal/Priors/priors%d.nii.gz \
    -r 0 -q 0 \
-    -a /project/wolk/ADNI_longitudinal-Templates/MICCAI-2012-Multi-Atlas-Challenge-Data//training-images/1000_3_BrainCerebellum.nii.gz -l /project/wolk/ADNI_longitudinal-Templates/MICCAI-2012-Multi-Atlas-Challenge-Data//training-labels/1000_3_glm.nii.gz -a /project/wolk/ADNI_longitudinal-Templates/MICCAI-2012-Multi-Atlas-Challenge-Data//training-images/1001_3_BrainCerebellum.nii.gz -l /project/wolk/ADNI_longitudinal-Templates/MICCAI-2012-Multi-Atlas-Challenge-Data//training-labels/1001_3_glm.nii.gz \
     $*
 ```
 
