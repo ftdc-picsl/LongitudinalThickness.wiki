@@ -5,14 +5,36 @@
 
 Current approach, script recommended by Nick. Example call:
 
-[ call ]
+```
+module load ANTs
+export ANTSPATH=/appl/ANTs-2.3.5/bin
+ROOT=$PWD/testlong
+export ROOT
+if [ $# -gt 0 ]; then
+        SUB=$1
+        shift
+   $ANTSPATH/antsLongitudinalCorticalThickness.sh \
+   -d 3 \
+   -o $ROOT/$SUB/T1_WB_long \
+   -c 0 \
+   -g 1 \
+   -y 1 \
+   -t /project/wolk/ADNI_longitudinal-Templates/Normal/T_template0_BrainCerebellum.nii.gz \
+   -e /project/wolk/ADNI_longitudinal-Templates/Normal/T_template0.nii.gz \
+   -m /project/wolk/ADNI_longitudinal-Templates/Normal/T_template0_BrainCerebellumProbabilityMask.nii.gz \
+   -f /project/wolk/ADNI_longitudinal-Templates/Normal/T_template0_BrainCerebellumExtractionMask.nii.gz \
+   -p /project/wolk/ADNI_longitudinal-Templates/Normal/Priors/priors%d.nii.gz \
+   -r 0 -q 0 \
+    -a /project/wolk/ADNI_longitudinal-Templates/MICCAI-2012-Multi-Atlas-Challenge-Data//training-images/1000_3_BrainCerebellum.nii.gz -l /project/wolk/ADNI_longitudinal-Templates/MICCAI-2012-Multi-Atlas-Challenge-Data//training-labels/1000_3_glm.nii.gz -a /project/wolk/ADNI_longitudinal-Templates/MICCAI-2012-Multi-Atlas-Challenge-Data//training-images/1001_3_BrainCerebellum.nii.gz -l /project/wolk/ADNI_longitudinal-Templates/MICCAI-2012-Multi-Atlas-Challenge-Data//training-labels/1001_3_glm.nii.gz \
+    $*
+```
 
 
 Options:
 
 * `-g`: denoise images. Generally considered a good idea.
 
-* `-y`: restrict SST template shape update. 
+* `-y`: restrict SST template shape update. By default (0), don't use the rigid component of the average transform. This potentially biases towards baseline orientation, but greatly reduces template drift.
 
 
 ## ANTsPyNet
@@ -37,7 +59,7 @@ Algorithm:
 
 | Stage | ANTs| ANTsXNet |
 | :---         |     :---:      |          ---: |
-| SST construction transform | SyN | Rigid |
+| SST construction transform | SyN (in ANTS) | Rigid |
 | Final transform of session to SST   | SyN           | Quick affine |
 | Segmentation of SST   | Atropos with priors from group template     | Deep Atropos    |
 | Segmentation of session T1w     | In native space (by default)      | In SST space    |
@@ -48,6 +70,17 @@ Algorithm:
 
 ### Inconsistent imaging parameters between sessions
  
-This includes changes in hardware (leading to quite different bias fields) as well as changes in spatial resolution, and FOV. The biggest problem is variable FOV, because it can cause SST construction to fail.
+This includes changes in hardware (leading to quite different bias fields) as well as changes in spatial resolution, physical space origin, and FOV. The biggest problem is variable FOV, because it can cause SST construction to fail.
 
-The workaround for this in ANTs is to use the "-y" option.
+The workaround for this in ANTs is to use the "-y" option. This prevents the SST shape update from using the rigid component, but this can lead to a subtle bias because the first time point is used to initialize the template.
+
+Alternative solutions:
+
+* Initialize SST to group template, +/- antsAI
+
+* Pre-process sessions to resolve differences in FOV, origin etc, then use `-y 1`
+
+
+### Getting representative priors
+
+
