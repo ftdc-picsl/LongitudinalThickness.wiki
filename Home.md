@@ -83,4 +83,20 @@ Alternative solutions:
 
 ### Getting representative priors
 
+Priors either come from a group template, or via prior "cooking". The latter approach involves using JLF to segment the session image, the smoothed labels then become priors. 
+
+The output is sensitive to the priors. Template priors are faster but can be less representative.
+
+JLF priors are very slow, even with fast registration (greedy), it still takes a few hours to do the JLF. Also needs a representative atlas set with good priors for all tissue classes. Mindboggle labels are not good for this purpose, a hard-coded workaround is embedded in the ants script to deal with this.
+
+Alternatives:
+
+* Segment SST with low prior weight, use those (downweight influence of atlas priors on final result). Minimum prior weight is about 0.2, below that the necessary spatial constraints won't work. The ANTs 6-class segmentation relies on spatial information, the classes are not well separated by appearance alone. So some prior weight is needed.
+
+* Use deep_atropos, synthseg or similar to get priors directly on SST.
+
+
+
+## Brain extraction
+
 
