@@ -5,6 +5,15 @@
 
 Current approach, script recommended by Nick. Example call:
 
+[ call ]
+
+
+Options:
+
+* `-g`: denoise images. Generally considered a good idea.
+
+* `-y`: restrict SST template shape update. 
+
 
 ## ANTsPyNet
 
@@ -33,4 +42,12 @@ Algorithm:
 | Segmentation of SST   | Atropos with priors from group template     | Deep Atropos    |
 | Segmentation of session T1w     | In native space (by default)      | In SST space    |
 | Transform to group template | SyN | Not computed |
+
+
+## Challenges
+
+### Inconsistent imaging parameters between sessions
  
+This includes changes in hardware (leading to quite different bias fields) as well as changes in spatial resolution, and FOV. The biggest problem is variable FOV, because it can cause SST construction to fail.
+
+The workaround for this in ANTs is to use the "-y" option.
