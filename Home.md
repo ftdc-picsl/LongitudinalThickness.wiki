@@ -99,3 +99,11 @@ Alternatives:
 ## Brain extraction
 
 
+Built-in `antsBrainExtraction.sh` takes < 1hr and while it generally works well, it is outperformed by deep learning methods in ANTsXNet, SynthStrip, HD-BET.
+
+Need to adapt pipeline to allow brain mask input (already done for cross-sectional pipeline).
+
+
+## Other pre-processing
+
+Conform images to LPS+ orientation first? Like the preps do.
