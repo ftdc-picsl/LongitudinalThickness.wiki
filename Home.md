@@ -58,10 +58,10 @@ Algorithm:
 
 | Stage | ANTs| ANTsXNet |
 | :---         |     :---:      |          ---: |
-| SST construction transform | SyN (in ANTS) | Rigid |
+| SST construction transform | SyN (in ANTS) | Quick affine (or input own template) |
 | Final transform of session to SST   | SyN           | Quick affine |
 | Segmentation of SST   | Atropos with priors from group template     | Deep Atropos    |
-| Segmentation of session T1w     | In native space (by default)      | In SST space    |
+| Segmentation of session T1w     | In native space (by default, opt rigid to SST)      | In SST space    |
 | Transform to group template | SyN | Not computed |
 
 
