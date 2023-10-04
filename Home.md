@@ -103,7 +103,9 @@ Built-in `antsBrainExtraction.sh` takes < 1hr and while it generally works well,
 
 Need to adapt pipeline to allow brain mask input (already done for cross-sectional pipeline).
 
+Note that Deep Atropos requires the skull on, so if we import brain masks, we still need to have the original T1w for that step. Alternatively, we could run deep Atropos on session T1w before 
+
 
 ## Other pre-processing
 
-Conform images to LPS+ orientation first? Like the preps do.
+Conform images to consistent orientation first? Like the preps do.
