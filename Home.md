@@ -113,7 +113,7 @@ Note that Deep Atropos requires the skull on, so if we import brain masks, we st
 
 ## Other pre-processing
 
-* AC-PC alignment? 
+## AC-PC alignment
 
 Pro: Makes visualization easier, possibly makes registration to group template more robust.
 
@@ -126,11 +126,17 @@ Can apply after processing for QC purposes. Save the transform so that
 Longitudinally, we can align the SST to AC-PC without extra interpolation. 
 
 
+## Longitudinal Atropos parameters
 
 Longitudinal prior weight? 0.5 or 0.25
 
+
+## Longitudinal SST transform
+
 SyN for SST or only rigid? Prefer SyN
 
-Better interpolation? Or use Gaussian as in ANTs
 
+## Interpolation options
+
+Better interpolation? Or use Gaussian for priors as in ANTs
 
