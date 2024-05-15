@@ -108,4 +108,14 @@ Note that Deep Atropos requires the skull on, so if we import brain masks, we st
 
 ## Other pre-processing
 
-Conform images to consistent orientation first? Like the preps do.
+Conform images to consistent orientation first? Like the preps do. DONE
+
+AC-PC alignment? Yes for SST, maybe for QC on cross-sectional processing. Save transform 
+
+Longitudinal prior weight? 0.5 or 0.25
+
+SyN for SST or only rigid? Prefer SyN
+
+Better interpolation? Or use Gaussian as in ANTs
+
+
