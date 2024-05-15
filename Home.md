@@ -140,3 +140,4 @@ SyN for SST or only rigid? Prefer SyN
 
 Better interpolation? Or use Gaussian for priors as in ANTs
 
+Lots of tools use Spline or WindowedSinc
