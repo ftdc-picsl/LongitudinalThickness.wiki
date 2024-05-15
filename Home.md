@@ -79,6 +79,8 @@ Alternative solutions:
 
 * Pre-process sessions to resolve differences in FOV, origin etc, then use `-y 1`
 
+**Conclusion**: We agree that mixing protocols during longitudinal processing is probably a bad idea overall. Still, we should pre-process data such that the templates are as consistent as possible while still being unbiased (fix origins, normalize intensity).
+
 
 ### Getting representative priors
 
@@ -94,6 +96,7 @@ Alternatives:
 
 * Use deep_atropos, synthseg or similar to get priors directly on SST.
 
+**Conclusion**: We will use deep atropos on the SST. Undecided: should we segment SST with Atropos after deep_atropos?
 
 
 ## Brain extraction
@@ -105,12 +108,24 @@ Need to adapt pipeline to allow brain mask input (already done for cross-section
 
 Note that Deep Atropos requires the skull on, so if we import brain masks, we still need to have the original T1w for that step. Alternatively, we could run deep Atropos on session T1w beforehand, and average them afterwards.
 
+**Conclusion**: We will use HD-BET masks from cross-sectional processing, the union of these in the SST space will be the longitudinal brain mask, applied to all sessions.
+
 
 ## Other pre-processing
 
-Conform images to consistent orientation first? Like the preps do. DONE
+* AC-PC alignment? 
 
-AC-PC alignment? Yes for SST, maybe for QC on cross-sectional processing. Save transform 
+Pro: Makes visualization easier, possibly makes registration to group template more robust.
+
+Con: Extra interpolation of data, possibility it will fail.
+
+Methods: BRAINS (Johnson), affine to MNI then extract rigid component. 
+
+Can apply after processing for QC purposes. Save the transform so that 
+
+Longitudinally, we can align the SST to AC-PC without extra interpolation. 
+
+
 
 Longitudinal prior weight? 0.5 or 0.25
 
